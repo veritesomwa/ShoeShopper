@@ -15,7 +15,15 @@ const Login = async (req, res) => {
 
     // create a token
     const token = createToken(user._id)
-    res.status(200).json({ email, token })
+    const f = user.firstname
+    res.status(200).json({
+      firstname: user.firstname,
+      lastname: user.lastname,
+      email,
+      phone_number: user.phone_number,
+      dob: user.dob,
+      token,
+    })
   } catch (error) {
     res.status(400).json({ error: error.message })
   }
@@ -36,7 +44,9 @@ const Register = async (req, res) => {
     )
     // create a token
     const token = createToken(user._id)
-    res.status(200).json({ email, token })
+    res
+      .status(200)
+      .json({ firstname, lastname, dob, email, phone_number, token })
   } catch (error) {
     res.status(400).json({ error: error.message })
   }
